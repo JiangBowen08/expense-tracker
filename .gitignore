@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Local runtime data and OS files
+*.log
+.DS_Store
+data.json
+*.tmp
