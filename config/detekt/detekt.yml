@@ -1,0 +1,33 @@
+# Detekt 2.0 configuration for the expense tracker.
+# The file only overrides rules whose defaults do not fit a small CLI project;
+# every other rule keeps its built-in default because buildUponDefaultConfig=true.
+
+complexity:
+  LongMethod:
+    active: true
+    allowedLines: 90
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 18
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 130
+    excludePackageStatements: true
+    excludeImportStatements: true
+  MagicNumber:
+    # Domain constants and budget values are named in the model, but parser
+    # and formatting code legitimately uses small numeric literals.
+    active: false
+  ReturnCount:
+    active: false
+  WildcardImport:
+    active: true
+    excludes: ['**/test/**']
+
+naming:
+  FunctionNaming:
+    active: true
+    # Test methods use natural-language names with spaces via backticks.
+    excludes: ['**/test/**']
